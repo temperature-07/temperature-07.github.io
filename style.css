@@ -126,6 +126,9 @@ article strong { text-transform: uppercase; }
 .colophon { margin-top: 2.4rem; padding-top: 1rem; border-top: 2px solid var(--text); }
 
 footer { margin-top: 3rem; padding: .6rem 1rem; background: var(--teal); color: var(--ink); }
+footer small { display: block; margin-top: .3rem; font-size: .75rem; line-height: 1.45; }
+footer a { text-decoration: underline 1px; text-underline-offset: 2px; }
+footer a:focus-visible { outline-color: var(--ink); }
 
 @media (min-width: 40rem) {
   .latest { grid-template-columns: 1.1fr 1fr; }
