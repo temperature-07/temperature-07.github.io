@@ -1,3 +1,11 @@
+/* Stand-ins for devices without Impact, Bradley Hand, Courier New or Georgia, scaled to match them. */
+@font-face { font-family: Anton; src: url("fonts/anton.woff2"); font-display: swap; size-adjust: 92%; ascent-override: 110%; descent-override: 23%; }
+@font-face { font-family: Kalam; font-weight: 700; src: url("fonts/kalam-bold.woff2"); font-display: swap; size-adjust: 90%; ascent-override: 94%; descent-override: 44%; }
+/* local() because Android passes off its own fonts as Courier New and Georgia. */
+@font-face { font-family: "Zine Type"; font-weight: 700; src: local("Courier New Bold"), local("CourierNewPS-BoldMT"), url("fonts/courier-prime-bold.woff2"); font-display: swap; }
+@font-face { font-family: "Zine Text"; font-weight: 400; src: local("Georgia"), url("fonts/gelasio.woff2"); font-display: swap; }
+@font-face { font-family: "Zine Text"; font-weight: 700; src: local("Georgia Bold"), local("Georgia-Bold"), url("fonts/gelasio.woff2"); font-display: swap; }
+
 :root {
   color-scheme: light;
   --ink: #17181c;
@@ -9,8 +17,10 @@
   --dots: #17181c1f;
   --block: #17181c;
   --block-text: #ede8dc;
-  --shout: Impact, "Haettenschweiler", "Arial Narrow Bold", sans-serif;
-  --type: "Courier New", Courier, monospace;
+  --shout: Impact, Anton, sans-serif;
+  --type: "Zine Type", monospace;
+  --read: "Zine Text", serif;
+  --hand: "Bradley Hand", Kalam, cursive;
 }
 /* Same dark values twice: by system setting, and by the button. */
 @media (prefers-color-scheme: dark) {
@@ -36,7 +46,7 @@ body {
   margin: 0;
   background: radial-gradient(var(--dots) 1px, transparent 1.4px) 0 0 / 7px 7px var(--bg);
   color: var(--text);
-  font: 1.125rem/1.6 Georgia, serif;
+  font: 1.125rem/1.6 var(--read);
   overflow-wrap: break-word;
   overflow-x: clip;
 }
@@ -135,10 +145,10 @@ h2 {
 .pink { background: #f4a6b8; }
 .yellow { background: #ffd92e; }
 .tilt { transform: rotate(-.6deg); }
-.hand { font-family: "Bradley Hand", "Segoe Print", cursive; }
+.hand { font-family: var(--hand); }
 
 .coupon { background: #fffdf2; border: 3px dashed var(--ink); box-shadow: none; }
-.coupon::after { content: "✂" / ""; position: absolute; top: -1.45rem; left: 1.4rem; color: var(--pink); font: 2rem/1.4 sans-serif; }
+.coupon::after { content: "✂\FE0E"; content: "✂\FE0E" / ""; position: absolute; top: -1.45rem; left: 1.4rem; color: var(--pink); font: 2rem/1.4 sans-serif; }
 
 .hero { margin: 2.4rem 0 0; }
 .hero svg { display: block; width: 100%; fill: currentColor; font-family: var(--shout); overflow: visible; }
@@ -168,10 +178,10 @@ main > .cover { margin: 0 auto; }
 /* Each card borrows something from that writer's page. */
 .staff .keese { background: repeating-linear-gradient(#0000 0 1.15rem, #9cc3d8 1.15rem 1.22rem), repeating-linear-gradient(90deg, #0000 0 1.15rem, #9cc3d8 1.15rem 1.22rem), #fffdf2; }
 .staff .slim strong { font: 300 1.9rem/1.1 "Helvetica Neue", Helvetica, Arial, sans-serif; }
-.staff .lam strong { font: 700 1.9rem/1.1 "Bradley Hand", "Segoe Print", cursive; }
+.staff .lam strong { font: 700 1.9rem/1.1 var(--hand); }
 .staff .gini { background: linear-gradient(100deg, #b9a7e0 50%, #f3b98a 50%); }
 .staff .tip { grid-column: 1 / -1; outline: 1px solid #b8963e; outline-offset: -.6rem; text-align: center; }
-.staff .tip strong { font: 400 1.1rem/1.9 Georgia, serif; letter-spacing: .25em; text-transform: uppercase; }
+.staff .tip strong { font: 400 1.1rem/1.9 var(--read); letter-spacing: .25em; text-transform: uppercase; }
 
 article.sheet > h1 { margin-top: 0; }
 article h1 { margin: 2.4rem 0 0; font: 400 2.4rem/1.1 var(--shout); }
