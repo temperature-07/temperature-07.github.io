@@ -33,7 +33,9 @@ test('no third-party requests in the pages', () => {
     }
     assert.match(html, /<script src="[./]*analytics\.js" defer><\/script>/, page);
   }
-  assert.doesNotMatch(read('style.css'), /url\(|@import/);
+  const css = read('style.css');
+  assert.doesNotMatch(css, /@import/);
+  for (const [, url] of css.matchAll(/url\(["']?([^"')]+)/g)) assert.ok(!/^(https?:)?\/\//.test(url) && exists(url), `style.css → ${url}`);
 });
 
 test('every page can be shared', () => {

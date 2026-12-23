@@ -38,10 +38,11 @@ body {
   color: var(--text);
   font: 1.125rem/1.6 Georgia, serif;
   overflow-wrap: break-word;
+  overflow-x: clip;
 }
 
 .page {
-  max-width: 46rem;
+  max-width: 53rem;
   margin: 0 auto;
   padding: 1.25rem 1.25rem 3rem;
 }
@@ -107,19 +108,72 @@ h2 {
   letter-spacing: .02em;
 }
 
-.latest { display: grid; gap: 1.5rem; align-items: start; }
-.cover { border: 2px solid var(--ink); box-shadow: .45rem .45rem 0 var(--teal); margin-right: .5rem; }
+/* Paper: every sheet keeps its colour in light and dark mode; only the desk under it changes. */
+.sheet, .staff li {
+  --text: var(--ink);
+  position: relative;
+  box-shadow: 0 .5rem 1.4rem #0006;
+  color: var(--ink);
+}
+.sheet { margin: 1.8rem 0 0; padding: clamp(1.4rem, 6vw, 3rem); }
+.sheet::before, .staff li::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("grain.svg");
+  opacity: .13;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.sheet > * { position: relative; }
+.sheet > :last-child { margin-bottom: 0; }
+.sheet h2 { display: block; margin: 0 0 .8rem; padding: 0; background: none; color: inherit; font-size: clamp(2rem, 7vw, 2.8rem); line-height: 1.05; }
+.blue { background: #a9d3e8; }
+.cream { background: #fbf5e3; }
+.green { background: #cfe3b4; }
+.grey { background: #cfcfc9; }
+.pink { background: #f4a6b8; }
+.yellow { background: #ffd92e; }
+.tilt { transform: rotate(-.6deg); }
+.hand { font-family: "Bradley Hand", "Segoe Print", cursive; }
+
+.coupon { background: #fffdf2; border: 3px dashed var(--ink); box-shadow: none; }
+.coupon::after { content: "✂" / ""; position: absolute; top: -1.45rem; left: 1.4rem; color: var(--pink); font: 2rem/1.4 sans-serif; }
+
+.hero { margin: 2.4rem 0 0; }
+.hero svg { display: block; width: 100%; fill: currentColor; font-family: var(--shout); overflow: visible; }
+.hero-line { width: fit-content; margin: 1.2rem 0 2.6rem auto; padding: .3rem 1.2rem; background: var(--amber); color: var(--ink); font-size: clamp(1.3rem, 5vw, 2.1rem); font-weight: 700; line-height: 1.3; transform: rotate(-1.2deg); }
+
+.latest { display: grid; gap: 1.5rem; align-items: center; }
+.latest .sheet { margin-top: 0; font-size: 1.25rem; transform: rotate(.8deg); }
+.pair { display: grid; gap: 0 1.5rem; }
+.taped { position: relative; display: block; transform: rotate(-1.4deg); }
+.taped::before, .taped::after { content: ""; position: absolute; z-index: 1; top: -.8rem; width: 6rem; height: 1.7rem; background: #f6edc4d9; box-shadow: 0 1px 2px #0003; }
+.taped::before { left: -1.8rem; transform: rotate(-34deg); }
+.taped::after { right: -1.2rem; transform: rotate(31deg); }
+.cover { border: 2px solid var(--ink); box-shadow: 0 .5rem 1.4rem #0006; }
+main > .cover { margin: 0 auto; }
 .big { margin: 0 0 1rem; font: 400 2.1rem/1.15 var(--shout); }
 
 .slip { margin: 1rem 0; padding: .7rem 1rem; background: var(--amber); color: var(--ink); transform: rotate(-.5deg); }
 .slip a { text-decoration-color: var(--ink); }
 .slip a:focus-visible { outline-color: var(--ink); }
 
-.staff { padding: 0; list-style: none; }
-.staff li { margin: .7rem 0; padding-left: 1rem; border-left: .4rem solid var(--teal); }
+.staff { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 1.4rem; margin: 1.4rem 0 2.4rem; padding: 0; list-style: none; }
+.staff li { padding: 1.3rem 1.3rem 1.6rem; }
+.staff li:nth-child(odd) { transform: rotate(-.8deg); }
+.staff li:nth-child(3n + 2) { transform: rotate(.7deg); }
+.staff strong { display: block; font: 400 1.9rem/1.1 var(--shout); }
+.staff i { display: block; margin-bottom: .5rem; font: 700 1rem/1.5 var(--type); }
+/* Each card borrows something from that writer's page. */
+.staff .keese { background: repeating-linear-gradient(#0000 0 1.15rem, #9cc3d8 1.15rem 1.22rem), repeating-linear-gradient(90deg, #0000 0 1.15rem, #9cc3d8 1.15rem 1.22rem), #fffdf2; }
+.staff .slim strong { font: 300 1.9rem/1.1 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.staff .lam strong { font: 700 1.9rem/1.1 "Bradley Hand", "Segoe Print", cursive; }
+.staff .gini { background: linear-gradient(100deg, #b9a7e0 50%, #f3b98a 50%); }
+.staff .tip { grid-column: 1 / -1; outline: 1px solid #b8963e; outline-offset: -.6rem; text-align: center; }
+.staff .tip strong { font: 400 1.1rem/1.9 Georgia, serif; letter-spacing: .25em; text-transform: uppercase; }
 
-.classified { margin: 2.4rem 0 0; padding: .2rem 1rem; border: 2px dashed var(--text); }
-
+article.sheet > h1 { margin-top: 0; }
 article h1 { margin: 2.4rem 0 0; font: 400 2.4rem/1.1 var(--shout); }
 article p { margin: 1.1rem 0; }
 article strong { text-transform: uppercase; }
@@ -135,4 +189,5 @@ footer a:focus-visible { outline-color: var(--ink); }
 
 @media (min-width: 40rem) {
   .latest { grid-template-columns: 1.1fr 1fr; }
+  .pair { grid-template-columns: 1.3fr 1fr; }
 }
