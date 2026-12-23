@@ -57,7 +57,7 @@ test('every image has alt text', () => {
   for (const page of PAGES) {
     for (const [img] of read(page).matchAll(/<img[^>]*>/g)) {
       assert.match(img, /\salt="[^"]+"/, page);
-      if (img.includes('covers/0.7.jpg')) assert.match(img, /No belongs to me.*Not a real magazine/s, page);
+      if (img.includes('covers/0.7.jpg')) assert.match(img, /No belongs to me.*Not a real interviewer/s, page);
     }
   }
 });
