@@ -86,18 +86,20 @@ test('light/dark: follows the system, the button overrides it, the choice is kep
   const load = ({ systemDark, stored, blocked }) => {
     const store = { ...(stored && { theme: stored }) };
     const deny = () => { throw new Error('storage blocked'); };
-    const button = { addEventListener: (_, fn) => { button.click = fn; } };
+    const added = [];
+    const button = { addEventListener: (event, fn) => { if (event === 'click') button.click = fn; } };
     const document = {
       documentElement: { dataset: {} },
-      addEventListener: (_, fn) => fn(),
-      createElement: () => button,
-      querySelector: () => ({ append() {} }),
+      addEventListener: (event, fn) => { if (event === 'DOMContentLoaded') fn(); },
+      createElement: tag => { assert.equal(tag, 'button'); return button; },
+      querySelector: selector => { assert.equal(selector, 'nav'); return { append: el => added.push(el) }; },
     };
     vm.runInNewContext(read('theme.js'), {
       document,
       matchMedia: () => ({ matches: systemDark, addEventListener() {} }),
       localStorage: blocked ? { getItem: deny, setItem: deny } : { getItem: k => store[k] ?? null, setItem: (k, v) => { store[k] = v; } },
     });
+    assert.deepEqual(added, [button]);
     return { button, store, theme: () => document.documentElement.dataset.theme };
   };
   const system = load({ systemDark: true });
@@ -112,6 +114,17 @@ test('light/dark: follows the system, the button overrides it, the choice is kep
   const blocked = load({ systemDark: false, blocked: true });
   blocked.button.click();
   assert.equal(blocked.theme(), 'dark');
+});
+
+test('dark colours are the same by system setting and by button, and need no light-dark()', () => {
+  const css = read('style.css');
+  assert.doesNotMatch(css, /light-dark\(/);
+  const bySystem = css.match(/@media \(prefers-color-scheme: dark\) \{\s*:root:not\(\[data-theme="light"\]\) \{([^}]*)\}/);
+  const byButton = css.match(/\n:root\[data-theme="dark"\] \{([^}]*)\}/);
+  assert.ok(bySystem && byButton);
+  const flat = s => s.replace(/\s+/g, ' ').trim();
+  assert.equal(flat(bySystem[1]), flat(byButton[1]));
+  for (const name of ['--bg', '--text', '--dots', '--block']) assert.ok(byButton[1].includes(`${name}:`), name);
 });
 
 test('issue 0.7 is word for word', { skip: !process.env.ZINE_SOURCE && 'ZINE_SOURCE not set' }, () => {

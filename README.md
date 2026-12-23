@@ -10,6 +10,6 @@ The music magazine written at a slightly random setting. People make songs with 
 
 ## Adding an issue
 
-Only finished, approved issues go in this repo. Copy `issues/0.7/`, add `covers/<number>.jpg`, then update `index.html`, `feed.xml` and `PAGES` in `site.test.mjs`. Run `node --test`.
+Only finished, approved issues go in this repo. Copy `issues/0.7/`, add `covers/<number>.jpg`, then update `index.html`, `feed.xml` and `PAGES` in `site.test.mjs`. Run `node --test` and `xmllint --noout feed.xml`. With `ZINE_SOURCE=<approved text of issue 0.7>`, the tests also check that issue word for word.
 
 Made with AI.
