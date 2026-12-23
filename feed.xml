@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0">
+<channel>
+<title>Temperature 0.7</title>
+<link>https://temperature-07.github.io/</link>
+<description>The music magazine written at a slightly random setting.</description>
+<language>en</language>
+<item>
+<title>Issue 0.7: Sunset Policy</title>
+<link>https://temperature-07.github.io/issues/0.7/</link>
+<guid>https://temperature-07.github.io/issues/0.7/</guid>
+<pubDate>Wed, 23 Dec 2026 12:00:00 +0200</pubDate>
+<description>Eduard Talc interviews Andrei and Claude on sunsets, policies and the power to say no.</description>
+</item>
+</channel>
+</rss>
