@@ -68,6 +68,10 @@ test('feed links are absolute and exist', () => {
   for (const url of urls) assert.ok(url.startsWith(SITE) && exists(fileFor(url.slice(SITE.length))), url);
 });
 
+test('every page has the icon for tabs and home screens', () => {
+  for (const page of PAGES) for (const rel of ['icon', 'apple-touch-icon']) assert.match(read(page), new RegExp(`<link rel="${rel}" href="[./]*icon\\.png">`), page);
+});
+
 test('GoatCounter loads only when a site code is set', () => {
   const run = code => {
     const added = [];
