@@ -1,5 +1,5 @@
 // The <code> in https://<code>.goatcounter.com; empty = nothing is counted.
-const GOATCOUNTER_CODE = 'sunsetpolicy';
+const GOATCOUNTER_CODE = 'temperature-07';
 
 if (GOATCOUNTER_CODE) {
   const script = document.createElement('script');
